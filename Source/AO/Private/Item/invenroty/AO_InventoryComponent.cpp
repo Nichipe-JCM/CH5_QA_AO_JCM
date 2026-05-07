@@ -125,7 +125,7 @@ void UAO_InventoryComponent::PickupItem(const FInventorySlot& IncomingItem, AAct
         FInventorySlot OldSlot = Slots[SelectedSlotIndex];
         Slots[SelectedSlotIndex] = IncomingItem;
         
-        AActor* OwnerActor = nullptr;
+        AActor* OwnerActor = Instigator ? Instigator : GetOwner();
         FVector SpawnLocation = OwnerActor->GetActorLocation() + OwnerActor->GetActorForwardVector() * 60.f;
         FTransform SpawnTransform(FRotator::ZeroRotator, SpawnLocation);
         
