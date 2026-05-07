@@ -48,7 +48,7 @@ void UAO_PlayerCharacter_AttributeSet::PostGameplayEffectExecute(const struct FG
 	{
 		const float NewHealth = GetHealth();
 		
-		if (NewHealth < 0.f)
+		if (NewHealth <= 0.f)
 		{
 			if (!ASC->HasMatchingGameplayTag(DeathTag))
 			{
