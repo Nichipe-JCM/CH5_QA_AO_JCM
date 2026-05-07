@@ -88,6 +88,8 @@ void UAO_GameplayAbility_HitReact::ActivateAbility(const FGameplayAbilitySpecHan
 	MontageTask->OnCancelled.AddDynamic(this, &UAO_GameplayAbility_HitReact::OnMontageCancelled);
 	MontageTask->OnInterrupted.AddDynamic(this, &UAO_GameplayAbility_HitReact::OnMontageCancelled);
 	
+	MontageTask->ReadyForActivation();
+	
 	if (HasAuthority(&ActivationInfo))
 	{
 		if (TObjectPtr<ACharacter> Character = Cast<ACharacter>(ActorInfo->AvatarActor.Get()))
