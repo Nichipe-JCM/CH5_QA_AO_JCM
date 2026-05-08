@@ -160,7 +160,7 @@ void UAO_InteractionComponent::OnInteractPressed()
 	
 	if (CurrentInteractTarget)
 	{
-		ServerTriggerInteract_Implementation(CurrentInteractTarget);
+		ServerTriggerInteract(CurrentInteractTarget);
 	}
 }
 
