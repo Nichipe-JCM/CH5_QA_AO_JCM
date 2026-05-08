@@ -488,8 +488,6 @@ void AAO_CannonElement::OnInspectionEnded()
 
 void AAO_CannonElement::MulticastPlayFireEffect_Implementation()
 {
-    if (!HasAuthority()) { return; }
-
     if (!MuzzlePoint)
     {
     	return;
