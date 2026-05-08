@@ -176,7 +176,7 @@ void UAO_InteractionComponent::MulticastPlayInteractionMontage_Implementation(
 	FTransform WarpTransform, 
 	FName WarpName)
 {
-	if (MontageToPlay)
+	if (!MontageToPlay)
 	{
 		return;
 	}
