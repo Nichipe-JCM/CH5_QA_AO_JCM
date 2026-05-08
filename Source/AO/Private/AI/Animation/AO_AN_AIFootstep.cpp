@@ -35,7 +35,7 @@ void UAO_AN_AIFootstep::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBa
 			Sound,
 			Owner->GetActorLocation(),
 			FRotator::ZeroRotator,
-			0.f,
+			VolumeMultiplier,
 			PitchMultiplier,
 			0.0f,
 			AttenuationSettings
@@ -55,7 +55,7 @@ void UAO_AN_AIFootstep::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBa
 			Sound,
 			Owner->GetActorLocation(),
 			FRotator::ZeroRotator,
-			0.f,
+			VolumeMultiplier,
 			PitchMultiplier
 		);
 	}
