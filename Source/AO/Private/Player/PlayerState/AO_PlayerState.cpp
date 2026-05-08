@@ -179,6 +179,17 @@ void AAO_PlayerState::OnRep_IsAlive()
 
 void AAO_PlayerState::OnRep_DeathCount()
 {
+	AO_LOG_ROLE(LogJM, Log, TEXT("Start"));
+
+	if (UAO_GameInstance* GI = Cast<UAO_GameInstance>(GetGameInstance()))
+	{
+		if (UAO_DelegateManager* DM = GI->GetSubsystem<UAO_DelegateManager>())
+		{
+			DM->OnStatisticsUpdated.Broadcast();
+		}
+	}
+	
+	AO_LOG_ROLE(LogJM, Log, TEXT("End"));
 }
 
 void AAO_PlayerState::AddDeathCount()
