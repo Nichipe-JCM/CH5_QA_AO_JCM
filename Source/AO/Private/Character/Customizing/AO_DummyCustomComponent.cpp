@@ -49,6 +49,11 @@ void UAO_DummyCustomComponent::SaveCustomizingData()
 
 	PlayerState->CharacterCustomizingData = CustomizingData;
 	PlayerState->ServerRPC_SetCharacterCustomizingData(CustomizingData);
+	
+	if (UAO_CustomizingComponent* CSC = Player->GetCustomizingComponent())
+	{
+		CSC->ServerRPC_ChangeCustomizing(CustomizingData);
+	}
 }
 
 void UAO_DummyCustomComponent::ChangeCharacterMeshInBlueprint(ECharacterMesh NewMeshType, USkeletalMesh* NewMesh, float NewCapsuleHeight)
