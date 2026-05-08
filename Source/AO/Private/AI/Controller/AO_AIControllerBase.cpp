@@ -41,6 +41,8 @@ void AAO_AIControllerBase::BeginPlay()
 	// Perception 이벤트 바인딩
 	if (AIPerceptionComponent)
 	{
+		AIPerceptionComponent->OnTargetPerceptionUpdated.AddDynamic(
+			this, &AAO_AIControllerBase::OnTargetPerceptionUpdated);
 	}
 }
 
